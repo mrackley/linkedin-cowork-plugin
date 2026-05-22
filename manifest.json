@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/vDevPreview/MicrosoftTeams.schema.json",
+  "manifestVersion": "devPreview",
+  "version": "1.0.1",
+  "id": "GUID",
+  "packageName": "YOUR PACKAGE NAME",
+  "developer": {
+    "name": "NACS",
+    "websiteUrl": "https://collabsummit.org",
+    "privacyUrl": "https://collabsummit.org",
+    "termsOfUseUrl": "https://collabsummit.org"
+  },
+  "name": {
+    "short": "LinkedIn Poster",
+    "full": "LinkedIn Post Publisher for Copilot Cowork"
+  },
+  "description": {
+    "short": "Draft and publish LinkedIn posts directly from Cowork",
+    "full": "Lets Copilot Cowork draft, review, and publish professional LinkedIn posts on your behalf. Simply describe what you want to share and Cowork will write it, confirm with you, and post it to your LinkedIn profile."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#0A66C2",
+  "agentSkills": [
+    {
+      "folder": "./skills/linkedin-post"
+    }
+  ],
+  "agentConnectors": [
+    {
+      "id": "linkedin-api",
+      "displayName": "LinkedIn",
+      "description": "Connects to LinkedIn to read your profile and publish posts on your behalf.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://YOUR-APP-NAME.azurewebsites.net/mcp",
+          "authorization": {
+           "type": "None"
+          }
+        }
+      }
+    }
+  ]
+}
